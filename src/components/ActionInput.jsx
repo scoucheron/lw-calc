@@ -28,9 +28,12 @@ export default function ActionInput({ action, value, onChange }) {
   const subtotal = qty * action.points
 
   return (
-    <div className="flex items-center gap-3 py-2 border-b border-gray-700 last:border-0">
-      <label className="flex-1 text-sm text-gray-300 min-w-0">{action.label}</label>
-      <span className="text-xs text-gray-500 font-mono whitespace-nowrap">{formatNumber(action.points)}</span>
+    <div className="flex items-center px-4 py-3.5 border-b border-lw-panel-hi last:border-0 transition-colors duration-150 hover:bg-lw-panel-hi">
+      <div className={`w-[3px] h-8 rounded-full mr-3 flex-shrink-0 ${subtotal > 0 ? 'bg-lw-gold' : 'bg-lw-gold-dim'}`} />
+      <div className="flex-1 min-w-0">
+        <div className="text-sm font-semibold text-lw-tan">{action.label}</div>
+        <div className="text-[11px] text-lw-khaki mt-0.5">{formatNumber(action.points)} pts each</div>
+      </div>
       <div className="flex items-center gap-2">
         <input
           type="text"
@@ -38,11 +41,11 @@ export default function ActionInput({ action, value, onChange }) {
           value={display}
           onChange={handleChange}
           placeholder="0"
-          className="w-20 bg-gray-700 border border-gray-600 rounded px-2 py-1 text-right text-sm text-white focus:outline-none focus:border-amber-500"
+          className="w-20 bg-lw-deep border border-lw-border rounded-md px-2 py-1.5 text-sm text-right text-lw-ivory tabular focus:outline-none focus:border-lw-border-hi transition-colors"
         />
-        <span className="w-28 text-right text-sm text-amber-400 font-mono">
-          {subtotal > 0 ? `+${formatNumber(Math.round(subtotal))}` : <span className="text-gray-600">—</span>}
-        </span>
+        <div className="min-w-[72px] text-right text-sm font-bold tabular text-lw-gold">
+          {subtotal > 0 ? formatNumber(Math.round(subtotal)) : <span className="text-lw-border-hi">—</span>}
+        </div>
       </div>
     </div>
   )

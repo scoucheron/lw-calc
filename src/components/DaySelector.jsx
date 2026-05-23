@@ -7,10 +7,10 @@ export default function DaySelector({ selectedDay, onSelect }) {
         <button
           key={day.id}
           onClick={() => onSelect(day.id)}
-          className={`flex-1 py-2 rounded-lg text-sm font-medium transition-colors ${
+          className={`flex-1 py-2.5 rounded-lg text-[11px] font-bold tracking-wider uppercase transition-all duration-200 ${
             selectedDay === day.id
-              ? 'bg-amber-500 text-gray-900'
-              : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+              ? 'bg-lw-gold text-lw-deep'
+              : 'bg-lw-panel border border-lw-border text-lw-khaki hover:border-lw-border-hi hover:text-lw-stone'
           }`}
         >
           Day {day.id}

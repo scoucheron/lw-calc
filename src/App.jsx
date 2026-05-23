@@ -66,33 +66,38 @@ export default function App() {
   const { score: baseScore, breakdown } = calcBaseScore(day, inputs)
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white">
-      <div className="max-w-2xl mx-auto px-4 pb-32">
-        {/* Header */}
-        <div className="flex items-center justify-between py-4 gap-4">
+    <div className="min-h-screen bg-lw-deep text-lw-ivory">
+      {/* Header */}
+      <div className="border-b border-lw-border">
+        <div className="max-w-2xl mx-auto px-5 py-4 flex items-center justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="text-lg font-bold text-amber-400">Alliance Duel Score Calculator</h1>
-            <p className="text-xs text-gray-500">Last War: Survival</p>
+            <div className="text-lg font-extrabold tracking-[.04em] text-lw-gold">ALLIANCE DUEL</div>
+            <div className="text-xs text-lw-khaki tracking-[.06em] uppercase mt-0.5">Score Calculator</div>
           </div>
           <MultiplierInput value={multiplierPct} onChange={setMultiplierPct} />
         </div>
+      </div>
 
+      <div className="max-w-2xl mx-auto px-5 pb-36">
         {/* Sunday banner */}
         {todayId === null && (
-          <div className="mb-4 px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-sm text-gray-400 text-center">
+          <div className="mt-4 px-4 py-2 bg-lw-panel border border-lw-border rounded-lg text-[11px] text-lw-khaki text-center">
             No Alliance Duel today (Sunday) — showing Day 1 for planning
           </div>
         )}
 
         {/* Day selector */}
-        <div className="mb-4">
+        <div className="mt-4 mb-4">
           <DaySelector selectedDay={selectedDayId} onSelect={handleDaySelect} />
         </div>
 
         {/* Day title */}
-        <h2 className="text-base font-semibold text-gray-200 mb-3">
-          Day {day.id} — {day.name}
-        </h2>
+        <div className="flex items-center gap-2 mb-3">
+          <div className="w-[3px] h-5 bg-lw-gold rounded-full" />
+          <h2 className="text-base font-bold text-lw-ivory tracking-wide">
+            Day {day.id} — {day.name}
+          </h2>
+        </div>
 
         {/* Actions */}
         <DayView day={day} inputs={inputs} onInputChange={handleInputChange} />

@@ -8,39 +8,47 @@ export default function ScoreDisplay({ baseScore, multiplierPct, breakdown }) {
   const activeBreakdown = breakdown.filter((b) => b.subtotal > 0)
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-gray-900 border-t border-gray-700 shadow-2xl">
-      <button
-        onClick={() => setExpanded((e) => !e)}
-        className="w-full px-4 py-3 flex items-center justify-between"
-      >
-        <div className="text-left">
-          <div className="text-2xl font-bold text-amber-400 font-mono">
-            {formatNumber(Math.round(total))}
-            <span className="text-sm text-gray-400 font-normal ml-1">pts</span>
-          </div>
-          {multiplierPct != null && baseScore > 0 && (
-            <div className="text-xs text-gray-500">
-              base {formatNumber(Math.round(baseScore))} × {(multiplier).toFixed(2)}
-            </div>
-          )}
-        </div>
-        <div className="flex items-center gap-2 text-gray-400 text-sm">
-          {activeBreakdown.length > 0 && (
-            <span>{expanded ? '▲ Hide' : '▼ Breakdown'}</span>
-          )}
-        </div>
-      </button>
+    <div className="fixed bottom-0 left-0 right-0 border-t border-lw-border bg-gradient-to-t from-lw-deep via-lw-deep to-transparent">
+      <div className="max-w-2xl mx-auto px-5 pt-3 pb-5">
 
-      {expanded && activeBreakdown.length > 0 && (
-        <div className="px-4 pb-4 max-h-48 overflow-y-auto border-t border-gray-700">
-          {activeBreakdown.map((b) => (
-            <div key={b.id} className="flex justify-between py-1 text-sm">
-              <span className="text-gray-400">{b.label}</span>
-              <span className="text-amber-300 font-mono">+{formatNumber(Math.round(b.subtotal * multiplier))}</span>
-            </div>
-          ))}
+        {/* Breakdown panel */}
+        {expanded && activeBreakdown.length > 0 && (
+          <div className="bg-lw-panel border border-lw-border rounded-xl px-4 py-3 mb-3 space-y-1.5 max-h-40 overflow-y-auto scrollbar-hide">
+            {activeBreakdown.map((b) => (
+              <div key={b.id} className="flex justify-between">
+                <span className="text-xs text-lw-khaki">{b.label}</span>
+                <span className="text-xs text-lw-stone tabular font-medium">
+                  {formatNumber(Math.round(b.subtotal * multiplier))}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Score row */}
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <div className="text-[11px] text-lw-khaki uppercase tracking-widest mb-0.5">Total Score</div>
+            {multiplierPct != null && baseScore > 0 && (
+              <div className="text-[11px] text-lw-khaki tabular">
+                {formatNumber(Math.round(baseScore))} base × {multiplier.toFixed(2)}×
+              </div>
+            )}
+            {activeBreakdown.length > 0 && (
+              <button
+                onClick={() => setExpanded((e) => !e)}
+                className="text-[11px] text-lw-khaki hover:text-lw-stone transition-colors mt-0.5"
+              >
+                {expanded ? '▲ skjul' : '▼ breakdown'}
+              </button>
+            )}
+          </div>
+          <div className="text-3xl font-black text-lw-gold tabular tracking-tight leading-none">
+            {formatNumber(Math.round(total))}
+          </div>
         </div>
-      )}
+
+      </div>
     </div>
   )
 }

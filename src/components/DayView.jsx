@@ -4,7 +4,7 @@ import TieredInput from './TieredInput.jsx'
 
 export default function DayView({ day, inputs, onInputChange }) {
   return (
-    <div className="space-y-0">
+    <div className="bg-lw-panel border border-lw-border rounded-xl overflow-hidden">
       {day.actions.map((action) => {
         if (action.type === 'speedup') {
           return (
