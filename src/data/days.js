@@ -28,6 +28,7 @@ export const DAYS = [
       { id: 'gather_food', label: 'Gather 100 Food', type: 'quantity', points: 50 },
       { id: 'gather_iron', label: 'Gather 100 Iron', type: 'quantity', points: 50 },
       { id: 'gather_coins', label: 'Gather 60 Coins', type: 'quantity', points: 50 },
+      { id: 'chip_chest', label: 'Open 1 Chip Chest (+ 1 Premium Chip Material)', type: 'quantity', points: 2812.5 },
       { id: 'hero_shard_ur', label: 'Use 1 UR Hero Shard', type: 'quantity', points: 25000 },
       { id: 'hero_shard_ssr', label: 'Use 1 SSR Hero Shard', type: 'quantity', points: 8750 },
       { id: 'hero_shard_sr', label: 'Use 1 SR Hero Shard', type: 'quantity', points: 2500 },

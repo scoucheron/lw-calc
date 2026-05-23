@@ -51,4 +51,6 @@ Example: to change the Research Speed-up rate from 150 to 200 on Day 3, find `{ 
 
 ## Multiplier
 
-The optional "Bonus %" field in the top-right applies your Alliance Duel research bonus. Example: if your bonus is +150%, enter `150` → all scores multiply by 2.5×. Value persists across page refreshes via localStorage.
+The optional "VS Research Bonus %" field applies your Alliance Duel score bonus from the Tech Center research tree. All point values in `days.js` are **base rates** (no research bonus). The bonus is a multiplier on top: `total = base × (1 + bonus/100)`.
+
+Example: if your research gives +50%, enter `50` → all scores multiply by 1.50×. The per-activity "Incentive" research nodes each give around +50%, and a global "Duel Expert"-style node may add more — check your own Tech Center for the exact %. Value persists across page refreshes via localStorage.
